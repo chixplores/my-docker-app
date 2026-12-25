@@ -2,8 +2,9 @@ name: Build and Push Docker Image
 
 on:
   push:
-    branches: [ "main" ]
-     paths-ignore:
+    branches:
+      - main
+    paths-ignore:
       - 'README.md'
       - '*.md'
       - '.gitignore'
@@ -27,3 +28,4 @@ jobs:
           context: .
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/my-docker-app:latest
+
